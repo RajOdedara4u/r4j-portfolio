@@ -15,7 +15,6 @@ export default function LandingPage() {
       <HeroSeaction />
       <AboutPage />
       <TechStack />
-      <ServicesPage />
       <ProjectsSeaction />
       <AskedQuestions />
     </div>

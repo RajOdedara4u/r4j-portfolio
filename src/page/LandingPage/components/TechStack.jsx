@@ -19,7 +19,7 @@ const TechStack = () => {
   return (
       <div className={"relative z-10 max-w-[90%] mx-auto py-5 md:py-10 sm:px-6 lg:px-8"}>
     <div className="text-center px-4" >
-          <h2 className="mt-1 text-[1.1rem] sm:text-[1.8rem] md:text-[2.2rem] font-black text-black leading-tight">
+          <h2 className="mt-1 text-[1.4rem] sm:text-[1.8rem] md:text-[2.2rem] font-black text-black leading-tight">
                 Tools I{" "}
             <span className="relative inline-block text-[var(--text-red)]">
                 build with
@@ -28,7 +28,7 @@ const TechStack = () => {
               </svg>
             </span>
           </h2>
-          <p className="mt-3 text-[0.7rem] sm:text-[0.8rem] md:text-[0.9rem] max-w-lg text-[var(--text-secondary)] text-sm sm:text-base mx-auto">
+          <p className="mt-2 text-[0.75rem] sm:text-[0.85rem] md:text-[0.9rem] max-w-lg text-[var(--text-secondary)] mx-auto">
           A carefully selected set of technologies I use every day to ship fast, scalable and visually polished web applications.  </p>
           <div
             className="mx-auto mt-5 mb-5 h-1 w-16 rounded-full bg-[#a78bfa]"

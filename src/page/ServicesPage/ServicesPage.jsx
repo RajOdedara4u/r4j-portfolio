@@ -9,11 +9,6 @@ const services = [
     label: "From Scratch",
     description:
       "Transform your idea into a scalable, production-ready web app using MERN Stack, Next.js, and NestJS — from planning to deployment.",
-    points: [
-      "End-to-end architecture & implementation",
-      "Pixel-perfect UI with modern UX",
-      "Secure, scalable backend and APIs",
-    ],
     icon: Puzzle,
     cardImage: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80",
   },
@@ -22,11 +17,6 @@ const services = [
     label: "Launch Faster",
     description:
       "Validate your idea quickly with a functional MVP built on a scalable foundation that can grow with your startup.",
-    points: [
-      "Rapid prototyping and iterations",
-      "Scalable database & API structure",
-      "Analytics and basic monitoring setup",
-    ],
     icon: Rocket,
     cardImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80",
   },
@@ -35,11 +25,6 @@ const services = [
     label: "UI & UX",
     description:
       "Modern, responsive, and interactive frontends built with React, Next.js, and Tailwind CSS for a smooth user experience.",
-    points: [
-      "Responsive layouts for all devices",
-      "Smooth animations & micro-interactions",
-      "Reusable, maintainable component design",
-    ],
     icon: Paintbrush,
     cardImage: "https://images.unsplash.com/photo-1545235617-9465d2a55698?w=600&q=80",
   },
@@ -48,11 +33,6 @@ const services = [
     label: "Node.js, NestJS",
     description:
       "Secure and scalable backend systems using Node.js, Express, NestJS, and MongoDB with clean API design.",
-    points: [
-      "RESTful & modular API architecture",
-      "Authentication, authorization & roles",
-      "Database design with MongoDB",
-    ],
     icon: Server,
     cardImage: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80",
   },
@@ -61,11 +41,6 @@ const services = [
     label: "Speed & SEO",
     description:
       "Improve page speed, Core Web Vitals, and SEO so your website loads fast and ranks better.",
-    points: [
-      "Core Web Vitals and Lighthouse audits",
-      "Image, bundle, and caching optimization",
-      "Best practices for SEO & accessibility",
-    ],
     icon: Zap,
     cardImage: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80",
   },
@@ -74,11 +49,6 @@ const services = [
     label: "On-going",
     description:
       "Keep your product healthy with continuous monitoring, updates, and improvements.",
-    points: [
-      "Bug fixes and feature enhancements",
-      "Security and dependency updates",
-      "Performance monitoring & reports",
-    ],
     icon: Wrench,
     cardImage: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80",
   },

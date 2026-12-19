@@ -1,9 +1,7 @@
 "use client";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import TronDivider from "../../../components/TronDivider/TronDivider";
 
 export function ServiceCard({ service, index, total = 6 }) {
   const [hovered, setHovered] = useState(false);
@@ -94,42 +92,9 @@ export function ServiceCard({ service, index, total = 6 }) {
           {service.title}
         </h3>
 
-        <p className="text-[0.66rem] md:text-[0.74rem] text-black/80 leading-[1.55] font-light mb-[10px]">
+        <p className="text-[0.66rem] md:text-[0.74rem] text-black/80 leading-[1.55] font-light mb-[1px]">
           {service.description}
         </p>
-        <div className="w-8 h-[1.5px] rounded-sm mb-3" />
-
-        <ul className="list-none p-0 grid grid-cols-2 gap-y-[5px] gap-x-2 mb-4 flex-1">
-          {service.points.map((f) => (
-            <li key={f} className="flex items-center gap-[5px] text-[0.6rem] md:text-[0.67rem] text-black/80">
-              <span className="w-[3px] h-[3px] rounded-full bg-[#a78bfa] flex-shrink-0" />
-              {f}
-            </li>
-          ))}
-        </ul>
-
-        <TronDivider />
-
-        <div className="flex items-center justify-between mt-2">
-          <span className="text-[10px] font-medium tracking-[0.12em] uppercase text-[#a78bfa]">
-            Explore
-          </span>
-
-          <motion.div
-            animate={hovered ? { rotate: 0, scale: 1.05 } : { rotate: 0, scale: 1 }}
-            className={`
-              w-7 h-7 rounded-full flex items-center justify-center
-              transition-all duration-300
-              ${
-                hovered
-                  ? "bg-[#a78bfa] border border-[#a78bfa]"
-                  : "bg-white border border-black/20"
-              }
-            `}
-          >
-            <ArrowUpRight size={13} color={hovered ? "#fff" : "#a78bfa"} strokeWidth={2} />
-          </motion.div>
-        </div>
       </div>
     </motion.article>
   );

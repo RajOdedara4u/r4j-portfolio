@@ -10,7 +10,7 @@ const ProjectsSeaction=()=>{
   >
     <div className={"relative z-10 max-w-6xl mx-auto"}>
       <div className="text-center px-4" >
-          <h2 className="mt-1 text-[1.1rem] sm:text-[1.8rem] md:text-[2.2rem] font-black text-black leading-tight">
+          <h2 className="mt-1 text-[1.4rem] sm:text-[1.8rem] md:text-[2.2rem] font-black text-black leading-tight">
             Real-world {" "}
             <span className="relative inline-block text-[var(--text-red)]">
               Projects
@@ -19,7 +19,7 @@ const ProjectsSeaction=()=>{
               </svg>
             </span>
           </h2>
-          <p className="mt-3 text-[0.7rem] sm:text-[0.8rem] md:text-[0.9rem] max-w-lg text-[var(--text-secondary)] text-sm sm:text-base mx-auto">
+          <p className="mt-2 text-[0.75rem] sm:text-[0.85rem] md:text-[0.9rem] max-w-lg text-[var(--text-secondary)] mx-auto">
 A curated collection of applications I've designed and developed — from client projects to personal builds.   </p>
           <div
             className="mx-auto mt-5 mb-5 h-1 w-16 rounded-full bg-[#a78bfa]"
@@ -33,15 +33,17 @@ A curated collection of applications I've designed and developed — from client
         ))}
       </div>
     </div>
-    <div className={"flex justify-center"}>
-    <a
-          href="/projects"
-          className={"inline-flex items-center justify-center gap-2 rounded-2xl px-3 py-2 text-xs sm:text-sm font-semibold text-[#1a1a2e] bg-white border border-black/20 shadow-[0_6px_18px_rgba(148,163,184,0.25)] hover:-translate-y-0.5 hover:border-[#a78bfa]/60 hover:text-[#a78bfa] transition-all mt-10 mx-auto"}
-          >
-          View All Projects
-         <ArrowIcon2 />
-        </a>
-  </div>
+    <div className="flex justify-center mt-5 sm:mt-10">
+      <a
+        href="/projects"
+        className="group inline-flex items-center gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-medium text-[#1a1a2e] bg-white border border-[#e5e7eb] shadow-sm hover:border-[#a78bfa]/50 hover:text-[#7c3aed] hover:shadow-[0_4px_20px_rgba(167,139,250,0.2)] transition-all duration-300"
+      >
+        View All Projects
+        <span className="transition-transform duration-300 group-hover:translate-x-1">
+          <ArrowIcon2 />
+        </span>
+      </a>
+    </div>
   </section>
 }
 

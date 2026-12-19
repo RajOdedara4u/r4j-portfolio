@@ -48,7 +48,7 @@ function StatItem({ num, label }) {
 const HeroSeaction = () => {
     return  <main
     id="home"
-    className={"relative min-h-screen w-full overflow-hidden flex items-center pt-25 md:pt-20 pb-12 px-4 sm:px-6 lg:px-8 tron-grid"}
+    className={"relative min-h-[85vh] w-full overflow-hidden flex items-center pt-20 md:pt-20 pb-10 px-5 sm:px-6 lg:px-8 tron-grid"}
   >
     <div className="scan-line" />
 
@@ -64,7 +64,7 @@ const HeroSeaction = () => {
 
         <div>
           <p className={"text-[0.8rem] md:text-[0.85rem] font-semibold text-[#6b9fff] tracking-widest mb-1"}>
-            Hii There 👋, I&apos;m
+            I&apos;m
           </p>
           <h1 className={"text-[1.8rem] md:text-[2.3rem] font-black leading-[1.1] tracking-tight text-[#1a1a2e]"}>
             Raj{" "}
@@ -80,38 +80,33 @@ const HeroSeaction = () => {
         </div>
 
         <p className={"text-[#4a4a6a] text-base text-[0.8rem] md:text-[0.9rem] leading-relaxed max-w-lg font-medium"}>
-        I build modern, performant web applications with beautiful UI and
-          clean, scalable code. Let&apos;s ship your next idea—from MVP to
-          production.
+        I build modern webs with clean code and seamless experiences. Let’s turn your ideas into reality from concept to launch.
         </p>
 
-        <div className={"flex flex-wrap items-center gap-4 mt-1"}>
-          <a
-            href="projects"
-            className={"inline-flex items-center  gap-2 px-5 md:px-7 py-3.5 rounded-2xl                    text-sm font-bold text-white                   bg-gradient-to-r from-[#6b9fff] to-[#a78bfa]                   shadow-[0_8px_28px_rgba(107,159,255,0.42),inset_0_1px_0_rgba(255,255,255,0.25)]                   hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(107,159,255,0.52)]                   transition-all duration-200 ease-out cursor-pointer              "}
-          >
-            View Projects
-           <ArrowIcon />
-          </a>
-
+        <div className="flex flex-col gap-2 mt-2 pt-4 border-t border-[#e8eaf2]">
+          <div className="flex items-center gap-6 sm:gap-8">
+            {[
+              { num: "1.5+", label: "Years Exp." },
+              { num: "7+", label: "Projects" },
+              { num: "95%", label: "Satisfaction" },
+            ].map(({ num, label }) => (
+              <StatItem key={label} num={num} label={label} />
+            ))}
+          </div>
           <a
             href={CV_URL}
             download="Raj_Odedara_Resume.pdf"
-            className={" inline-flex items-center gap-2 px-5 md:px-7 py-3.5 rounded-2xl text-sm font-bold text-[#1a1a2e] bg-white border-[1.5px] border-[#6b9fff]/25 shadow-[0_6px_20px_rgba(26,26,46,0.07),inset_0_1px_0_rgba(255,255,255,1)] hover:-translate-y-1 hover:border-[#6b9fff]/50 hover:shadow-[0_10px_28px_rgba(26,26,46,0.11)] transition-all duration-200 ease-out cursor-pointer "}
+            className="mt-2 w-fit inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold text-[#1a1a2e] bg-white border-[1.5px] border-[#6b9fff]/25 shadow-[0_6px_20px_rgba(26,26,46,0.07),inset_0_1px_0_rgba(255,255,255,1)] hover:-translate-y-1 hover:border-[#6b9fff]/50 hover:shadow-[0_10px_28px_rgba(26,26,46,0.11)] transition-all duration-200 ease-out sm:hidden"
           >
-            Download CV
-            <DownloadIcon />
+            Download CV <DownloadIcon />
           </a>
-        </div>
-
-        <div className={"flex  items-center gap-6 mt-2 pt-4 border-t border-[#e8eaf2]"}>
-          {[
-            { num: "1.5+", label: "Years Exp." },
-            { num: "7+", label: "Projects" },
-            { num: "95%", label: "Satisfaction" },
-          ].map(({ num, label }) => (
-            <StatItem key={label} num={num} label={label} />
-          ))}
+          <a
+            href={CV_URL}
+            download="Raj_Odedara_Resume.pdf"
+            className="hidden sm:inline-flex self-end items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold text-[#1a1a2e] bg-white border-[1.5px] border-[#6b9fff]/25 shadow-[0_6px_20px_rgba(26,26,46,0.07),inset_0_1px_0_rgba(255,255,255,1)] hover:-translate-y-1 hover:border-[#6b9fff]/50 hover:shadow-[0_10px_28px_rgba(26,26,46,0.11)] transition-all duration-200 ease-out -mt-10"
+          >
+            Download CV <DownloadIcon />
+          </a>
         </div>
       </div>
 

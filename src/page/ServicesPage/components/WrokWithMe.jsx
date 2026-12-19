@@ -47,10 +47,8 @@ function HighlightCard({ item, index }) {
         boxShadow: "0 20px 44px rgba(167,139,250,0.18)",
       }}
     >
-      {/* Top accent line */}
       <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-transparent via-[#a78bfa] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-      {/* Icon */}
       <div
         className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors duration-300 group-hover:bg-[#a78bfa]"
         style={{ background: "#f3f0ff", border: "1px solid #d8b4fe" }}
@@ -58,13 +56,11 @@ function HighlightCard({ item, index }) {
         <Icon size={18} className="transition-colors duration-300 group-hover:text-white text-[#a78bfa]" strokeWidth={1.7} />
       </div>
 
-      {/* Text */}
       <div className="flex flex-col gap-1">
         <h3 className="text-[13px] font-bold text-black leading-tight">{item.title}</h3>
         <p className="text-[11px] text-black/60 leading-[1.6]">{item.description}</p>
       </div>
 
-      {/* Bottom index number */}
       <span className="absolute bottom-3 right-4 text-[28px] font-black text-black/[0.04] leading-none select-none">
         0{index + 1}
       </span>

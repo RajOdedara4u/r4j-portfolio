@@ -15,89 +15,77 @@ const ProjectCard = ({ project, index }) => {
   return (
     <motion.article
       ref={ref}
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: (index % 3) * 0.09, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      className="group flex flex-col rounded-2xl bg-white border border-[#f0f0f0] overflow-hidden cursor-pointer"
       style={{
-        background: "#fff",
-        borderRadius: 16,
-        boxShadow: hovered
-          ? "0 20px 44px rgba(167,139,250,0.17)"
-          : "0 2px 12px rgba(167,139,250,0.08)",
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
-        position: "relative",
-
+        boxShadow: hovered ? "0 16px 40px rgba(0,0,0,0.09)" : "0 2px 10px rgba(0,0,0,0.05)",
+        transform: hovered ? "translateY(-5px)" : "translateY(0)",
         transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s",
-        transform: hovered ? "translateY(-6px)" : "translateY(0)",
-        cursor: "pointer",
       }}
     >
-      {/* Image */}
-      <div style={{ position: "relative", height: 200, borderRadius: "16px 16px 0 0", overflow: "hidden", flexShrink: 0 }}>
-        <div style={{ position: "absolute", inset: 0, overflow: "hidden", transition: "transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94)", transform: hovered ? "scale(1.07)" : "scale(1.01)" }}>
-          <Image src={project.img} alt={project.name} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+      <div className="relative h-48 overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            transform: hovered ? "scale(1.06)" : "scale(1)",
+            transition: "transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94)",
+          }}
+        >
+          <Image
+            src={project.img}
+            alt={project.name}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
         </div>
 
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
-        {/* Live badge */}
-        <span className="absolute top-[10px] left-3 text-[9px] tracking-[0.16em] uppercase text-white bg-[#a78bfa] border border-[rgba(196,168,130,0.55)] px-2 py-[3px] rounded-full font-medium flex items-center gap-1">
-          <span className="w-[5px] h-[5px] rounded-full bg-[#4ade80] inline-block" />
+        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium text-white bg-black/40 backdrop-blur-sm border border-white/20">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" />
           Live
         </span>
-
       </div>
 
-      {/* Content */}
-      <div style={{ padding: "26px 0 0", display: "flex", flexDirection: "column", flex: 1 }}>
-      <div className="px-4 flex-1">
-        <h3 className="text-[17px] font-bold text-black leading-[1.2] mb-[6px]">
+      <div className="flex flex-col flex-1 p-5">
+        <h3 className="text-[15px] font-semibold text-[#0f172a] leading-snug mb-2">
           {project.name}
         </h3>
 
-        <p className="text-[12px] text-black/70 leading-[1.55] font-light mb-[10px]">
+        <p className="text-[12px] text-[#64748b] leading-relaxed mb-3 flex-1">
           {project.desc}
         </p>
 
-        {/* Tech tags */}
-        <div className="flex flex-wrap gap-[5px] mb-[10px]">
-          {techs.slice(0, 5).map((tech) => (
-            <span key={tech} className="inline-flex items-center px-[7px] py-[2px] rounded-full text-[10px] font-semibold text-[#a78bfa]/80 border border-black/20">
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {techs.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="px-2 py-0.5 rounded-full text-[10px] font-medium text-[#7c3aed] bg-[#f5f3ff] border border-[#ede9fe]"
+            >
               {tech}
             </span>
           ))}
-          {techs.length > 5 && (
-            <span className="inline-flex items-center px-[7px] py-[2px] rounded-full text-[9px] font-semibold text-black/40 bg-[#f8fafc] border border-[#e2e8f0]">
-              +{techs.length - 5}
+          {techs.length > 4 && (
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-medium text-[#94a3b8] bg-[#f8fafc] border border-[#e2e8f0]">
+              +{techs.length - 4}
             </span>
           )}
         </div>
 
-        {/* Topics */}
-        {project.topic?.length > 0 && (
-          <ul className="list-none p-0 grid grid-cols-2 gap-y-[5px] gap-x-2 mb-[10px] flex-1">
-            {project.topic.map((item) => (
-              <li key={item} className="flex items-center gap-[5px] text-[11px] text-black/70">
-                <span className="w-[3px] h-[3px] rounded-full bg-[#a78bfa] flex-shrink-0" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        )}
-       </div>
-
-        <div className="flex items-center justify-between bg-[#a78bfa]/40 px-4 py-3">
+        <div className="flex items-center gap-2 pt-3 border-t border-[#f1f5f9]">
           <a
             href={project.codeLink}
             target="_blank"
             rel="noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="flex items-center gap-[5px] text-[10px] font-medium tracking-[0.08em] text-black/70 hover:text-[#a78bfa] border border-black/30 bg-white px-2 py-1 rounded-full transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium text-[#475569] bg-[#f8fafc] border border-[#e2e8f0] hover:border-[#a78bfa]/50 hover:text-[#7c3aed] transition-all duration-200"
           >
-            <GitHubIcon size={12} strokeWidth={1.8} />
+            <GitHubIcon />
             Code
           </a>
 
@@ -106,10 +94,10 @@ const ProjectCard = ({ project, index }) => {
             target="_blank"
             rel="noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="flex text-black/70 hover:text-[#a78bfa] bg-white/90 border border-black/30 px-2 py-1 rounded-full items-center gap-[5px] text-[10px] font-medium tracking-[0.12em] uppercase text-[#a78bfa]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium text-white bg-[#0f172a] hover:bg-[#7c3aed] transition-all duration-200 ml-auto"
           >
-              <ArrowUpRight size={13} strokeWidth={2} />
-              Live
+            <ArrowUpRight size={12} strokeWidth={2} />
+            Live
           </a>
         </div>
       </div>
